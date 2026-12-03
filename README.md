@@ -56,7 +56,25 @@ All queries are in `sql/` and use delivered orders only. Techniques used: GROUP 
 
 ## Exploratory Data Analysis
 
-In progress.
+Notebook: [notebooks/03_eda.ipynb](notebooks/03_eda.ipynb). Data is read from PostgreSQL with Pandas; results are checked against the SQL queries.
+
+**Data quality checks (Pandas)**
+- Date columns in `orders` are read as `datetime64` because they are `TIMESTAMP` in PostgreSQL.
+- Missing values: `order_delivered_customer_date` 2,965; `order_delivered_carrier_date` 1,783; `order_approved_at` 160.
+- 610 products have no category, name length, description length and photo count at the same time; 2 products have no weight or dimensions.
+- `review_comment_title` (87,656) and `review_comment_message` (58,247) are mostly empty because many customers leave a score without a comment. These values are not filled.
+
+**Monthly revenue of delivered orders**
+
+![Monthly revenue](reports/figures/monthly_revenue.png)
+
+Revenue peaks in November 2017 (987,765.37); April and May 2018 are the next highest months.
+
+**Top 10 categories by revenue**
+
+![Top 10 categories](reports/figures/top10_categories_revenue.png)
+
+health_beauty (1,233,131.72), watches_gifts (1,166,176.98) and bed_bath_table (1,023,434.76) are the three largest categories.
 
 ## Power BI Dashboard
 
