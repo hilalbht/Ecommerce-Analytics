@@ -1,0 +1,10 @@
+# Python packages used by the notebooks (tested with Python 3.13-3.15).
+# Install inside the project's virtual environment: pip install -r requirements.txt
+pandas>=3.1
+numpy>=2.5
+matplotlib>=3.10
+seaborn>=0.13
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+ipykernel>=6.29

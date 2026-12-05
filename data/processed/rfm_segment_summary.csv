@@ -1,0 +1,7 @@
+segment,musteri,gelir,ort_harcama,ort_recency,musteri_yuzde,gelir_yuzde
+One-time - older big,20546,5522306.63,268.78,336.31,22.01,41.77
+One-time - recent big,14452,3870315.22,267.8,91.84,15.48,29.27
+One-time - older small,33787,1887817.43,55.87,337.53,36.19,14.28
+One-time - recent small,21772,1212650.08,55.7,89.81,23.32,9.17
+Repeat - older,1592,401757.89,252.36,319.88,1.71,3.04
+Repeat - recent,1209,326650.86,270.18,89.16,1.3,2.47
