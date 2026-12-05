@@ -2,6 +2,8 @@
 
 Tables and relationships of `ecommerce_db`. PK = primary key, FK = foreign key.
 The sellers and geolocation CSVs are not loaded in this project, so `seller_id` has no foreign key.
+`product_category_translation` is a lookup table joined on the category name with a LEFT JOIN (no foreign key constraint was added; 610 products have no category).
+`customer_rfm` is written by `notebooks/04_customer_segmentation.ipynb` (one row per `customer_unique_id`) and is used by the Power BI views in `sql/15_powerbi_views.sql`.
 
 ```mermaid
 erDiagram
@@ -10,6 +12,7 @@ erDiagram
     products ||--o{ order_items : "appears in"
     orders ||--o{ order_payments : "paid by"
     orders ||--o{ order_reviews : receives
+    product_category_translation |o--o{ products : "translates category of"
 
     customers {
         varchar customer_id PK
@@ -63,5 +66,19 @@ erDiagram
         text review_comment_message
         timestamp review_creation_date
         timestamp review_answer_timestamp
+    }
+    product_category_translation {
+        text product_category_name PK
+        text product_category_name_english
+    }
+    customer_rfm {
+        text customer_unique_id
+        bigint recency
+        bigint frequency
+        double monetary
+        bigint R
+        bigint F
+        bigint M
+        text segment
     }
 ```
